@@ -231,6 +231,8 @@ const timer = {
     remainingSeconds: 0,
     timerInterval: null,
     isPaused: false,
+    startTime: null,
+    pausedTime: 0,
 
     start(minutes, seconds) {
         this.totalSeconds = minutes * 60 + seconds;
@@ -242,12 +244,14 @@ const timer = {
 
         this.remainingSeconds = this.totalSeconds;
         this.isPaused = false;
+        this.startTime = Date.now();
+        this.pausedTime = 0;
 
         if (this.timerInterval) {
             clearInterval(this.timerInterval);
         }
 
-        this.timerInterval = setInterval(() => this.tick(), 1000);
+        this.timerInterval = setInterval(() => this.tick(), 100);
         this.updateDisplay();
 
         return true;
@@ -256,12 +260,16 @@ const timer = {
     tick() {
         if (this.isPaused) return;
 
+        // Calculate remaining time based on actual elapsed time
+        const elapsed = Math.floor((Date.now() - this.startTime - this.pausedTime) / 1000);
+        this.remainingSeconds = this.totalSeconds - elapsed;
+
         if (this.remainingSeconds <= 0) {
+            this.remainingSeconds = 0;
             this.complete();
             return;
         }
 
-        this.remainingSeconds--;
         this.updateDisplay();
     },
 
@@ -362,6 +370,8 @@ const timer = {
         this.isPaused = false;
         this.totalSeconds = 0;
         this.remainingSeconds = 0;
+        this.startTime = null;
+        this.pausedTime = 0;
         uiManager.resetProgress();
         uiManager.showSetup();
     },
