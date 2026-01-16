@@ -1,0 +1,51 @@
+<svg width="80" height="100" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 100">
+  <!-- Clash Royale Skeleton Character -->
+  <defs>
+    <!-- Bone color gradient -->
+    <linearGradient id="boneGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#F5F5DC;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D3D3D3;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Body (ribcage) -->
+  <ellipse cx="40" cy="50" rx="18" ry="22" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1.5"/>
+  <line x1="28" y1="45" x2="52" y2="45" stroke="#A9A9A9" stroke-width="1.5"/>
+  <line x1="28" y1="52" x2="52" y2="52" stroke="#A9A9A9" stroke-width="1.5"/>
+  <line x1="28" y1="59" x2="52" y2="59" stroke="#A9A9A9" stroke-width="1.5"/>
+
+  <!-- Head (skull) -->
+  <ellipse cx="40" cy="25" rx="15" ry="17" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1.5"/>
+  <!-- Eye sockets -->
+  <ellipse cx="33" cy="22" rx="4" ry="5" fill="#000"/>
+  <ellipse cx="47" cy="22" rx="4" ry="5" fill="#000"/>
+  <!-- Nose hole -->
+  <polygon points="40,28 37,32 43,32" fill="#000"/>
+  <!-- Teeth -->
+  <rect x="35" y="34" width="3" height="4" fill="#fff"/>
+  <rect x="39" y="34" width="3" height="4" fill="#fff"/>
+  <rect x="43" y="34" width="3" height="4" fill="#fff"/>
+
+  <!-- Left arm -->
+  <g class="left-arm">
+    <ellipse cx="20" cy="48" rx="4" ry="14" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+    <!-- Hand bone -->
+    <ellipse cx="18" cy="62" rx="3" ry="4" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+  </g>
+
+  <!-- Right arm (with shield) -->
+  <g class="right-arm">
+    <ellipse cx="60" cy="48" rx="4" ry="14" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+    <!-- Shield -->
+    <rect x="58" y="55" width="12" height="16" rx="2" fill="#8B4513" stroke="#654321" stroke-width="1.5"/>
+    <circle cx="64" cy="63" r="3" fill="#FFD700"/>
+  </g>
+
+  <!-- Left leg -->
+  <ellipse cx="32" cy="80" rx="4" ry="16" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+  <ellipse cx="30" cy="94" rx="4" ry="3" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+
+  <!-- Right leg -->
+  <ellipse cx="48" cy="80" rx="4" ry="16" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+  <ellipse cx="50" cy="94" rx="4" ry="3" fill="url(#boneGrad)" stroke="#A9A9A9" stroke-width="1"/>
+</svg>

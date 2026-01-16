@@ -1,0 +1,682 @@
+/* ========================================
+   Supercell Style Countdown Timer
+   ======================================== */
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial Black', Arial, sans-serif;
+    background-image: url('../assets/images/Splash.PNG');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+/* ========================================
+   Background Stars
+   ======================================== */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* ========================================
+   Main Container
+   ======================================== */
+.container {
+    text-align: center;
+    z-index: 10;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+}
+
+/* ========================================
+   Header & Title
+   ======================================== */
+h1 {
+    color: #FFD700;
+    font-size: 48px;
+    margin-bottom: 10px;
+    text-shadow:
+        3px 3px 0 #8B4513,
+        -1px -1px 0 #8B4513,
+        1px -1px 0 #8B4513,
+        -1px 1px 0 #8B4513,
+        0 0 20px rgba(255, 215, 0, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* ========================================
+   Crown Container
+   ======================================== */
+.crown-container {
+    position: relative;
+    display: inline-block;
+}
+
+.trophy {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-20px); }
+    60% { transform: translateY(-10px); }
+}
+
+.crown-gems {
+    position: absolute;
+    font-size: 24px;
+    animation: gemSparkle 1.5s infinite;
+}
+
+.gem-1 { top: -10px; left: -15px; animation-delay: 0s; }
+.gem-2 { top: -10px; right: -15px; animation-delay: 0.3s; }
+.gem-3 { bottom: 0px; left: 50%; transform: translateX(-50%); animation-delay: 0.6s; }
+
+@keyframes gemSparkle {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.7; }
+    50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+}
+
+/* ========================================
+   Timer Setup Section
+   ======================================== */
+.setup-section {
+    margin-bottom: 30px;
+}
+
+.setup-section.hidden {
+    display: none;
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.time-separator {
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.time-input {
+    width: 80px;
+    padding: 12px;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+}
+
+.time-input:focus {
+    outline: none;
+    border-color: #FFD700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* ========================================
+   Countdown Display
+   ======================================== */
+.countdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+.countdown.hidden {
+    display: none;
+}
+
+.time-box {
+    background: linear-gradient(145deg, #ffffff, #e6e6e6);
+    border-radius: 15px;
+    padding: 20px 15px;
+    min-width: 100px;
+    box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.2),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.2);
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.time-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+    border-radius: 15px 15px 0 0;
+}
+
+.time-number {
+    font-size: 56px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    line-height: 1;
+    margin-bottom: 5px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.time-label {
+    font-size: 14px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* ========================================
+   Progress Bar
+   ======================================== */
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.progress-bar.hidden {
+    display: none;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    border-radius: 10px;
+    transition: width 1s linear;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.cta-button {
+    margin: 10px;
+    padding: 15px 40px;
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(145deg, #FF6B6B, #EE5A24);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow:
+        0 6px 0 #C23616,
+        0 8px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 0 #C23616,
+        0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.cta-button:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 2px 0 #C23616,
+        0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button.secondary {
+    background: linear-gradient(145deg, #4CAF50, #45a049);
+    box-shadow:
+        0 6px 0 #2d6a2e,
+        0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.cta-button.secondary:hover {
+    box-shadow:
+        0 8px 0 #2d6a2e,
+        0 12px 25px rgba(0, 0, 0, 0.4);
+}
+
+.cta-button.secondary:active {
+    box-shadow:
+        0 2px 0 #2d6a2e,
+        0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   Messages
+   ======================================== */
+.message {
+    color: #FFD700;
+    font-size: 28px;
+    margin-top: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.message.show {
+    opacity: 1;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* ========================================
+   Button Groups
+   ======================================== */
+#buttonGroup.hidden {
+    display: none;
+}
+
+/* ========================================
+   Particle Effects
+   ======================================== */
+.particle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.firework {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-200px) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes fireworkExplode {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: var(--tx, 0) var(--ty, 0) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    h1 { font-size: 32px; }
+    .time-box { min-width: 70px; padding: 15px 10px; }
+    .time-number { font-size: 40px; }
+    .countdown { gap: 10px; }
+    .container { padding: 20px; }
+    .input-group { flex-direction: column; gap: 10px; }
+}
+
+/* ========================================
+   Skeleton Character Animation
+   ======================================== */
+.skeleton-character {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 100;
+}
+
+.skeleton-img {
+    width: 100px;
+    height: 125px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+    animation: skeletonIdle 2s ease-in-out infinite;
+}
+
+.skeleton-character.throwing .skeleton-img {
+    animation: skeletonThrow 0.6s ease-out;
+}
+
+
+/* Bomb Projectile */
+.bomb-projectile {
+    position: fixed;
+    bottom: 120px;
+    right: 80px;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #333, #000);
+    border-radius: 50%;
+    z-index: 99;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    opacity: 1;
+}
+
+.bomb-projectile::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 6px;
+    background: #ff6b00;
+    box-shadow: 0 0 4px #ff6b00;
+}
+
+.bomb-projectile::after {
+    content: '💣';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+}
+
+.bomb-projectile.flying {
+    animation: bombFlyToTarget 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes bombFlyToTarget {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(
+            calc((var(--target-x) - 90%) * 0.5), 
+            calc((var(--target-y) - 100px) * 0.5 - 80px)
+        ) rotate(180deg) scale(1.1);
+    }
+    100% {
+        left: var(--target-x);
+        top: var(--target-y);
+        transform: translate(-50%, -50%) rotate(360deg) scale(0.8);
+        opacity: 1;
+    }
+}
+
+/* Bomb */
+.bomb {
+    position: fixed;
+    bottom: 120px;
+    right: 80px;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #333, #000);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 99;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+}
+
+.bomb::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 8px;
+    background: #8B4513;
+}
+
+.bomb::after {
+    content: '💥';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+}
+
+.bomb.active {
+    opacity: 1;
+    animation: bombThrow 0.7s cubic-bezier(0.33, 0.66, 0.66, 1) forwards;
+}
+
+@keyframes skeletonIdle {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(2deg);
+    }
+}
+
+@keyframes skeletonThrow {
+    0% {
+        transform: rotate(0deg);
+    }
+    30% {
+        transform: rotate(-25deg) translateY(-10px);
+    }
+    60% {
+        transform: rotate(15deg);
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes bombThrow {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+    }
+    40% {
+        transform: translate(-150px, -120px) rotate(360deg) scale(1.1);
+        opacity: 1;
+    }
+    70% {
+        transform: translate(-250px, -60px) rotate(540deg) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-300px, 0) rotate(720deg) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .skeleton-character {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .skeleton-img {
+        width: 70px;
+        height: 88px;
+    }
+    
+    .bomb {
+        width: 30px;
+        height: 30px;
+        bottom: 90px;
+        right: 60px;
+    }
+}
+
+/* ========================================
+   Explosion Effect
+   ======================================== */
+.explosion-effect {
+    position: fixed;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center,
+        rgba(255, 255, 100, 1) 0%,
+        rgba(255, 165, 0, 0.9) 20%,
+        rgba(255, 69, 0, 0.7) 40%,
+        rgba(255, 0, 0, 0.4) 60%,
+        rgba(139, 0, 0, 0.2) 80%,
+        transparent 100%);
+    animation: explode 0.8s ease-out forwards;
+    pointer-events: none;
+    z-index: 1001;
+    box-shadow: 
+        0 0 40px rgba(255, 165, 0, 0.8),
+        0 0 80px rgba(255, 69, 0, 0.6),
+        0 0 120px rgba(255, 0, 0, 0.4);
+}
+
+.explosion-effect::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,0,0.5) 50%, transparent 100%);
+    border-radius: 50%;
+    animation: flash 0.3s ease-out;
+}
+
+.explosion-effect::after {
+    content: '💥';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    animation: explosionEmoji 0.8s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.5);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+@keyframes flash {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(2);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(3);
+    }
+}
+
+@keyframes explosionEmoji {
+    0% {
+        transform: translate(-50%, -50%) scale(0) rotate(0deg);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2) rotate(360deg);
+        opacity: 0;
+    }
+}

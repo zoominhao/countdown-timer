@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer - Supercell Style</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Background Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Skeleton Character Animation -->
+    <div class="skeleton-character" id="skeletonChar">
+        <img src="assets/images/skeleton.svg" alt="Skeleton" class="skeleton-img">
+    </div>
+    
+    <!-- Bomb -->
+    <div class="bomb" id="bomb"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Crown Header -->
+        <div class="crown-container">
+            <div class="trophy">👑</div>
+            <div class="crown-gems gem-1">💎</div>
+            <div class="crown-gems gem-2">💎</div>
+            <div class="crown-gems gem-3">⭐</div>
+        </div>
+
+        <h1>ARENA TIMER</h1>
+        <p class="subtitle">⚡ Prepare for Epic Battle! ⚡</p>
+
+        <!-- Timer Setup Section -->
+        <div class="setup-section" id="setupSection">
+            <div class="input-group">
+                <input type="number" class="time-input" id="minutesInput" value="5" min="0" max="999" placeholder="MM">
+                <span class="time-separator">:</span>
+                <input type="number" class="time-input" id="secondsInput" value="0" min="0" max="59" placeholder="SS">
+            </div>
+            <button class="cta-button secondary" id="startButton">🚀 Start Battle</button>
+        </div>
+
+        <!-- Countdown Display -->
+        <div class="countdown hidden" id="countdownDisplay">
+            <div class="time-box">
+                <div class="time-number" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-box">
+                <div class="time-number" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar hidden" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- Completion Message -->
+        <div class="message" id="message"></div>
+
+        <!-- Action Buttons -->
+        <div id="buttonGroup" class="hidden">
+            <button class="cta-button secondary" id="resetButton">🔄 New Battle</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
